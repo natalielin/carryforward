@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<style>
+  body { font-family: Arial, sans-serif; font-size: 13px; margin: 10px; color: #202124; }
+  h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #5f6368; margin: 14px 0 6px; }
+  input { width: 100%; box-sizing: border-box; padding: 6px; margin-bottom: 6px; border: 1px solid #dadce0; border-radius: 4px; }
+  button.tag { display: block; width: 100%; text-align: left; padding: 6px 8px; margin: 0 0 4px; border: 1px solid #dadce0; border-radius: 4px; background: #fff; cursor: pointer; }
+  button.tag:hover { background: #E8F0FE; border-color: #1a73e8; }
+  button.tag code { font-family: 'Courier New', monospace; background: #E8F0FE; padding: 1px 3px; }
+  button.tag span { display: block; color: #5f6368; font-size: 11px; margin-top: 2px; }
+  .row { display: flex; gap: 6px; }
+  .row input { margin: 0; }
+  .act { padding: 6px 10px; border: 0; border-radius: 4px; background: #1a73e8; color: #fff; cursor: pointer; }
+  #msg { color: #188038; min-height: 16px; margin: 6px 0; font-size: 12px; }
+  .hint { color: #5f6368; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="hint">Click in the doc where the tag should go, then click a tag.</div>
+  <div id="msg"></div>
+  <input id="q" placeholder="Search tags" oninput="render()">
+  <div id="list"></div>
+  <h3>Any other column</h3>
+  <div class="row"><input id="col" placeholder="e.g. Category"><button class="act" onclick="ins(document.getElementById('col').value)">Insert</button></div>
+  <h3>Before approval</h3>
+  <button class="act" onclick="run('checkTags')">Check tags in this doc</button>
+<script>
+  var TAGS = <?!= JSON.stringify(tags) ?>;
+  function render() {
+    var q = document.getElementById('q').value.toLowerCase();
+    var groups = {}, html = '';
+    TAGS.forEach(function (t) {
+      if (q && (t.tag + ' ' + t.note).toLowerCase().indexOf(q) === -1) return;
+      (groups[t.group] = groups[t.group] || []).push(t);
+    });
+    Object.keys(groups).forEach(function (g) {
+      html += '<h3>' + g + '</h3>';
+      groups[g].forEach(function (t) {
+        html += '<button class="tag" onclick="ins(\'' + t.tag + '\')"><code>' + t.tag + '</code><span>' + t.note.replace(/</g, '&lt;') + '</span></button>';
+      });
+    });
+    document.getElementById('list').innerHTML = html || '<div class="hint">No match. Use "Any other column" below.</div>';
+  }
+  function ins(tag) {
+    if (!String(tag).trim()) return;
+    document.getElementById('msg').textContent = 'Inserting…';
+    google.script.run.withSuccessHandler(function (m) { document.getElementById('msg').textContent = m; })
+      .withFailureHandler(function (e) { document.getElementById('msg').textContent = e.message; }).insertTag(tag);
+  }
+  function run(fn) { google.script.run[fn](); }
+  render();
+</script>
+</body>
+</html>

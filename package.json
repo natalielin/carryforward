@@ -1,0 +1,21 @@
+{
+  "name": "carryforward",
+  "version": "0.1.0",
+  "private": true,
+  "description": "School Auction donor & sponsor agent (Google Apps Script, TypeScript, clasp)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "push": "npm run build && clasp push",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/build.mjs && node test/harness.js dist",
+    "doc:setup": "bash scripts/doc-setup.sh",
+    "doc:push": "node scripts/build-doc-addon.mjs && cd doc-addon && clasp push -f --project .clasp.json"
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.0.0",
+    "@types/google-apps-script": "^1.0.97",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT"
+}

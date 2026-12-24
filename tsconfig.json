@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2019",
+    "lib": ["ES2019"],
+    "module": "preserve",
+    "rootDir": "src",
+    "outDir": "dist",
+    "types": ["google-apps-script"],
+    "strict": true,
+    "noImplicitAny": false,
+    "removeComments": false,
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*.ts"]
+}
