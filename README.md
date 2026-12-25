@@ -9,7 +9,7 @@ Its first use is an auction outreach hub for a public school PTA. Objective: hel
 | | |
 |---|---|
 | **What it does** | Runs a school auction's donor and sponsor outreach from one Google Sheet: drafts personalized asks, reads replies, sets follow-ups and tracks each gift until it's paid. |
-| **Who uses it** | The auction's volunteer team ([number] volunteers, [number] contacts) and the admin who keeps OneCause up to date. |
+| **Who uses it** | The auction's volunteer team (10 volunteers, [number] contacts) and the admin who keeps OneCause up to date. |
 | **How it works** | Google Sheets holds the contacts and rules. Gmail holds the drafts: a volunteer reviews and sends every email by hand. An LLM (Claude, or Gemini) summarizes each reply and reads its intent and timing. OneCause, the auction platform, syncs gifts back nightly through its read-only API. |
 | **Tech stack** | Google Apps Script in TypeScript, deployed with clasp; Gmail and Google Docs services; Anthropic Messages API (Gemini optional); OneCause Public API; a Node test harness with mock Google services. |
 | **Results** | [emails drafted], [replies handled], [gifts tracked], [dollars raised] |
